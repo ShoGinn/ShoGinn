@@ -5,12 +5,16 @@ on:
   schedule:
     # Runs at 0am UTC every day
     - cron: "0 0 * * *"
+
+permissions:
+  contents: write
+
 jobs:
   update-readme:
     name: Update Readme with badges
     runs-on: ubuntu-latest
     steps:
-      - name: Badges - Readme
-        uses: Joibel/badge-readme@fix-badge-size  # TODO: back to pemtajo/badge-readme once upstream merges the sizing fix
+      - name: Sync Credly badges
+        uses: ShoGinn/credly-readme@c4cf9ec46cd64f304b41f2b27751e4bab5290582
         with:
-          CREDLY_USER: scott-ginn
+          username: scott-ginn
